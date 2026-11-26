@@ -1,4 +1,4 @@
-﻿import { body, validationResult } from "express-validator";
+import { body, validationResult } from "express-validator";
 
 import {
   getAllOrganizations,
@@ -21,6 +21,14 @@ export const organizationValidationRules = [
     .notEmpty().withMessage("Please select a category.")
     .bail()
     .isInt({ min: 1 }).withMessage("Please select a valid category."),
+
+  body("email")
+    .optional({ checkFalsy: true })
+    .trim()
+    .isEmail().withMessage("Please enter a valid organization email address.")
+    .bail()
+    .isLength({ max: 320 })
+    .withMessage("Organization email cannot exceed 320 characters."),
 
   body("image")
     .trim()
@@ -55,8 +63,9 @@ function getFormData(bodyData = {}) {
   return {
     name: bodyData.name || "",
     categoryId: bodyData.categoryId || "",
-    image: bodyData.image || "",
-    imageAlt: bodyData.imageAlt || "",
+    image: bodyData.image || "/images/organizations/organization-placeholder.svg",
+    imageAlt: bodyData.imageAlt || "Community Connect organization placeholder",
+    email: bodyData.email || "",
     description: bodyData.description || "",
     mission: bodyData.mission || ""
   };

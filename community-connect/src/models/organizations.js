@@ -1,4 +1,4 @@
-﻿import { pool } from "../database.js";
+import { pool } from "../database.js";
 import { getAllCategories } from "./categories.js";
 
 // Retrieve all organizations.
@@ -7,6 +7,7 @@ export async function getAllOrganizations() {
     SELECT
       organizations.id,
       organizations.name,
+      organizations.email,
       organizations.image,
       organizations.image_alt AS "imageAlt",
       organizations.description,
@@ -28,6 +29,7 @@ export async function getOrganizationById(organizationId) {
     SELECT
       organizations.id,
       organizations.name,
+      organizations.email,
       organizations.image,
       organizations.image_alt AS "imageAlt",
       organizations.description,
@@ -140,10 +142,11 @@ export async function createOrganization(data) {
       category_id,
       image,
       image_alt,
+      email,
       description,
       mission
     )
-    VALUES ($1, $2, $3, $4, $5, $6, $7)
+    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
     RETURNING id, name, slug;
   `;
 
@@ -151,8 +154,9 @@ export async function createOrganization(data) {
     name,
     slug,
     Number(data.categoryId),
-    data.image.trim(),
-    data.imageAlt.trim(),
+    data.image?.trim() || "/images/organizations/organization-placeholder.svg",
+    data.imageAlt?.trim() || "Community Connect organization placeholder",
+    data.email?.trim() || null,
     data.description.trim(),
     data.mission.trim()
   ];
@@ -181,9 +185,10 @@ export async function updateOrganization(organizationId, data) {
       category_id = $3,
       image = $4,
       image_alt = $5,
-      description = $6,
-      mission = $7
-    WHERE id = $8
+      email = $6,
+      description = $7,
+      mission = $8
+    WHERE id = $9
     RETURNING id, name, slug;
   `;
 
@@ -193,6 +198,7 @@ export async function updateOrganization(organizationId, data) {
     Number(data.categoryId),
     data.image.trim(),
     data.imageAlt.trim(),
+    data.email?.trim() || null,
     data.description.trim(),
     data.mission.trim(),
     organizationId

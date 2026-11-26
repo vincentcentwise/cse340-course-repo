@@ -1201,3 +1201,52 @@ a:focus-visible {
 }
 
 /* End Project Category Assignment Styles */
+
+/* =====================================================
+   ORGANIZATION IMAGE PREVIEW AND CONTACT STYLES
+   ===================================================== */
+
+.organization-image-preview {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #f8fafc;
+    margin-top: 8px;
+}
+
+.organization-image-preview-group {
+    width: 100%;
+}
+
+.organization-email {
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.organization-email a {
+    color: #2563eb;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.organization-email a:hover {
+    color: #1d4ed8;
+}
+
+.organization-email a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .organization-image-preview {
+        max-width: 100%;
+        aspect-ratio: 4 / 3;
+    }
+}

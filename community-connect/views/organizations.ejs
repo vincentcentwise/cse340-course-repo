@@ -1,4 +1,4 @@
-﻿<%- include("partials/header") %>
+<%- include("partials/header") %>
 
 <section class="page-hero">
     <div class="container">
@@ -39,9 +39,10 @@
                 <article class="organization-card">
 
                     <img
-                        src="<%= organization.image %>"
-                        alt="<%= organization.imageAlt %>"
+                        src="<%= organization.image || '/images/organizations/organization-placeholder.svg' %>"
+                        alt="<%= organization.imageAlt || organization.name %>"
                         class="organization-image"
+                        onerror="this.onerror=null;this.src='/images/organizations/organization-placeholder.svg';"
                     >
 
                     <div class="organization-content">
@@ -58,6 +59,15 @@
 
                         <p><%= organization.description %></p>
 
+                        <% if (organization.email) { %>
+                            <p class="organization-email">
+                                <strong>Contact:</strong>
+                                <a href="mailto:<%= organization.email %>">
+                                    <%= organization.email %>
+                                </a>
+                            </p>
+                        <% } %>
+
                         <div class="organization-mission">
                             <strong>Our Mission</strong>
                             <p><%= organization.mission %></p>
@@ -69,6 +79,7 @@
                         >
                             View Organization &rarr;
                         </a>
+
                         <a
                             href="/edit-organization/<%= organization.id %>"
                             class="category-edit-link"
@@ -88,4 +99,3 @@
 </section>
 
 <%- include("partials/footer") %>
-

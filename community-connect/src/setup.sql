@@ -24,6 +24,10 @@ CREATE TABLE IF NOT EXISTS organizations (
     mission TEXT NOT NULL
 );
 
+-- Add the email column safely to existing databases
+ALTER TABLE organizations
+ADD COLUMN IF NOT EXISTS email VARCHAR(320);
+
 -- 3. PROJECTS TABLE
 CREATE TABLE IF NOT EXISTS projects (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
