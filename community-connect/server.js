@@ -11,6 +11,8 @@ import organizationsRoute from "./src/routes/organizationsRoute.js";
 import organizationManagementRoute from "./src/routes/organizationManagementRoute.js";
 import projectsRoute from "./src/routes/projectsRoute.js";
 import projectManagementRoute from "./src/routes/projectManagementRoute.js";
+import authRoute from "./src/routes/authRoute.js";
+import usersRoute from "./src/routes/usersRoute.js";
 
 // Load environment variables.
 dotenv.config();
@@ -64,11 +66,15 @@ app.use(flash());
 
 // Make flash messages available to every EJS view.
 app.use((req, res, next) => {
+  res.locals.user = req.session.user || null;
   res.locals.successMessages = req.flash("success");
   res.locals.errorMessages = req.flash("error");
   res.locals.validationMessages = req.flash("validation");
   next();
 });
+
+app.use("/", authRoute);
+app.use("/", usersRoute);
 
 // Home route.
 app.get("/", (req, res) => {

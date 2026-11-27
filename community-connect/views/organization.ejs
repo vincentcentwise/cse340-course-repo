@@ -18,14 +18,16 @@
             onerror="this.onerror=null;this.src='/images/organizations/organization-placeholder.svg';"
         >
 
-        <div class="category-management-actions">
-            <a
-                href="/edit-organization/<%= organization.id %>"
-                class="category-action-button"
-            >
-                Edit Organization
-            </a>
-        </div>
+        <% if (user && user.role === "admin") { %>
+            <div class="category-management-actions">
+                <a
+                    href="/edit-organization/<%= organization.id %>"
+                    class="category-action-button"
+                >
+                    Edit Organization
+                </a>
+            </div>
+        <% } %>
 
         <div class="organization-content">
             <h2>About This Organization</h2>

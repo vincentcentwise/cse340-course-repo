@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -24,6 +24,16 @@
                 <a href="/organizations">Organizations</a>
                 <a href="/projects">Service Projects</a>
                 <a href="/categories">Categories</a>
+
+                <% if (typeof user !== "undefined" && user) { %>
+                    <a href="/dashboard">Dashboard</a>
+                    <form action="/logout" method="POST" class="header-logout-form">
+                        <button type="submit" class="header-nav-logout">Log Out</button>
+                    </form>
+                <% } else { %>
+                    <a href="/register">Register</a>
+                    <a href="/login">Login</a>
+                <% } %>
             </nav>
 
             <a href="/projects" class="header-button">Explore Projects</a>
@@ -33,7 +43,7 @@
 
     <main>
 
-        <% if (successMessages && successMessages.length > 0) { %>
+        <% if (typeof successMessages !== "undefined" && successMessages && successMessages.length > 0) { %>
             <div class="flash-message flash-success" role="status" aria-live="polite">
                 <% successMessages.forEach((message) => { %>
                     <p><%= message %></p>
@@ -41,7 +51,7 @@
             </div>
         <% } %>
 
-        <% if (errorMessages && errorMessages.length > 0) { %>
+        <% if (typeof errorMessages !== "undefined" && errorMessages && errorMessages.length > 0) { %>
             <div class="flash-message flash-error" role="alert" aria-live="assertive">
                 <% errorMessages.forEach((message) => { %>
                     <p><%= message %></p>

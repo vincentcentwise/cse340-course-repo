@@ -82,9 +82,11 @@
                     to this project.
                 </p>
 
-                <a href="/new-category" class="button-secondary">
-                    Create Category
-                </a>
+                <% if (user && user.role === "admin") { %>
+                    <a href="/new-category" class="button-secondary">
+                        Create Category
+                    </a>
+                <% } %>
             </div>
 
         <% } %>

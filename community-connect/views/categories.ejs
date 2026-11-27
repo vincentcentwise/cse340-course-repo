@@ -28,11 +28,13 @@
             </p>
         </div>
 
-        <div class="category-management-actions">
-            <a href="/new-category" class="category-action-button">
-                + Create Category
-            </a>
-        </div>
+        <% if (user && user.role === "admin") { %>
+            <div class="category-management-actions">
+                <a href="/new-category" class="category-action-button">
+                    + Create Category
+                </a>
+            </div>
+        <% } %>
 
         <div class="category-grid">
 
@@ -61,12 +63,14 @@
                             Explore Projects &rarr;
                         </a>
 
-                        <a
-                            href="/edit-category/<%= category.id %>"
-                            class="category-edit-link"
-                        >
-                            Edit Category
-                        </a>
+                        <% if (user && user.role === "admin") { %>
+                            <a
+                                href="/edit-category/<%= category.id %>"
+                                class="category-edit-link"
+                            >
+                                Edit Category
+                            </a>
+                        <% } %>
 
                     </div>
 

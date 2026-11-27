@@ -1,0 +1,45 @@
+<%- include("partials/header") %>
+
+<section class="dashboard-section">
+    <div class="container">
+        <div class="section-heading">
+            <h1>Your Dashboard</h1>
+            <p>Welcome, <%= user.first_name %> <%= user.last_name %>.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Account Overview</h2>
+
+            <p>
+                <strong>Name:</strong>
+                <%= user.first_name %> <%= user.last_name %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= user.email %>
+            </p>
+
+            <p>
+                <strong>Account Role:</strong>
+                <%= user.role %>
+            </p>
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Explore Community Connect</h2>
+            <p>Discover organizations, service projects, and community opportunities.</p>
+
+            <div class="form-actions">
+                <a href="/organizations" class="button button-primary">Explore Organizations</a>
+                <a href="/projects" class="button button-primary">Explore Projects</a>
+                <a href="/categories" class="button button-primary">Browse Categories</a>
+                <% if (user && user.role === "admin") { %>
+                    <a href="/users" class="button button-primary">Manage Users</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

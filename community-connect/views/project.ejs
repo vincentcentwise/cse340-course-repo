@@ -75,13 +75,16 @@
         </div>
 
         <div class="project-actions">
-            <a href="/edit-project/<%= project.id %>" class="card-link">
-                Edit Project
-            </a>
+            <% if (user && user.role === "admin") { %>
+                <a href="/edit-project/<%= project.id %>" class="card-link">
+                    Edit Project
+                </a>
 
-            <a href="/assign-categories/<%= project.id %>" class="card-link">
-                Assign Categories
-            </a>
+                <a href="/assign-categories/<%= project.id %>" class="card-link">
+                    Assign Categories
+                </a>
+            <% } %>
+
             <a href="/projects" class="card-link">
                 Back to Service Projects
             </a>

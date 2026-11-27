@@ -1,4 +1,5 @@
 ﻿import express from "express";
+import { requireRole } from "../middleware/auth.js";
 
 import {
   buildNewOrganization,
@@ -9,6 +10,9 @@ import {
 } from "../controllers/organizationsController.js";
 
 const router = express.Router();
+
+// Restrict all management routes to administrators.
+router.use(requireRole("admin"));
 
 router.get("/new-organization", buildNewOrganization);
 router.post("/new-organization", organizationValidationRules, createOrganizationHandler);

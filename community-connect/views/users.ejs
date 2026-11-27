@@ -1,0 +1,67 @@
+<%- include("partials/header") %>
+
+<section class="dashboard-section">
+    <div class="container">
+        <div class="section-heading">
+            <h1>Registered Users</h1>
+            <p>Review the accounts registered on Community Connect.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="users-management-heading">
+                <h2>User Accounts</h2>
+                <span><%= users.length %> registered account(s)</span>
+            </div>
+
+            <% if (users.length > 0) { %>
+                <div class="users-table-wrapper">
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email Address</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Registration Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% users.forEach((registeredUser) => { %>
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            <%= registeredUser.first_name %>
+                                            <%= registeredUser.last_name %>
+                                        </strong>
+                                    </td>
+                                    <td><%= registeredUser.email %></td>
+                                    <td>
+                                        <span class="user-role user-role-<%= registeredUser.role %>">
+                                            <%= registeredUser.role %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <%= new Date(registeredUser.created_at).toLocaleDateString("en-GB", {
+                                            day: "2-digit",
+                                            month: "short",
+                                            year: "numeric"
+                                        }) %>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <p>No registered users were found.</p>
+            <% } %>
+
+            <div class="form-actions">
+                <a href="/dashboard" class="button button-primary">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

@@ -1,4 +1,5 @@
 import express from "express";
+import { requireRole } from "../middleware/auth.js";
 import {
     buildProjectCategoryAssignment,
     saveProjectCategoryAssignment
@@ -13,6 +14,9 @@ import {
 } from "../controllers/projectsController.js";
 
 const router = express.Router();
+
+// Restrict all management routes to administrators.
+router.use(requireRole("admin"));
 
 // Create project
 router.get("/new-project", buildNewProject);

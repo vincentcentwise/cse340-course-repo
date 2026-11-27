@@ -1250,3 +1250,264 @@ a:focus-visible {
         aspect-ratio: 4 / 3;
     }
 }
+
+/* AUTHENTICATION NAVIGATION */
+.header-logout-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.header-nav-logout {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--white);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.header-nav-logout:hover {
+    color: #55d5c4;
+}
+
+.header-nav-logout:focus-visible {
+    outline: 3px solid #55d5c4;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+
+/* =====================================================
+   AUTHENTICATION AND DASHBOARD STYLES
+   ===================================================== */
+
+.form-section {
+    min-height: 65vh;
+    padding: 45px 0 70px;
+    background: #f7f9f8;
+}
+
+.form-section .form-container {
+    max-width: 650px;
+}
+
+.form-section .section-heading {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.form-section .section-heading h1 {
+    margin-bottom: 10px;
+}
+
+.form-section .section-heading p {
+    color: #64746b;
+    line-height: 1.7;
+}
+
+.error-summary {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    border-left: 4px solid #b42318;
+    border-radius: 7px;
+    background: #fff1f0;
+    color: #842018;
+}
+
+.error-summary p {
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.error-summary ul {
+    margin: 0;
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.form-footer {
+    margin-top: 24px;
+    color: #64746b;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.form-footer a {
+    color: #176b50;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.form-footer a:hover {
+    text-decoration: underline;
+}
+
+.dashboard-section {
+    min-height: 65vh;
+    padding: 55px 0 80px;
+    background: #f7f9f8;
+}
+
+.dashboard-section .section-heading {
+    margin-bottom: 32px;
+}
+
+.dashboard-section .section-heading h1 {
+    margin-bottom: 10px;
+    color: #243b31;
+}
+
+.dashboard-section .section-heading p {
+    color: #64746b;
+    line-height: 1.7;
+}
+
+.dashboard-card {
+    margin-bottom: 25px;
+    padding: 30px;
+    border: 1px solid #e4eae6;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(36, 59, 49, 0.05);
+}
+
+.dashboard-card h2 {
+    margin: 0 0 20px;
+    color: #243b31;
+    font-size: 1.35rem;
+}
+
+.dashboard-card p {
+    margin: 0 0 13px;
+    color: #52635a;
+    line-height: 1.7;
+}
+
+.dashboard-card .form-actions {
+    margin-top: 20px;
+}
+
+.dashboard-card .form-actions a {
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .form-section,
+    .dashboard-section {
+        padding: 25px 0 45px;
+    }
+
+    .dashboard-card {
+        padding: 22px 18px;
+    }
+}
+
+/* End Authentication and Dashboard Styles */
+
+/* =====================================================
+   REGISTERED USERS PAGE
+   ===================================================== */
+
+.users-management-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.users-management-heading h2 {
+    margin: 0;
+    color: #243b31;
+    font-size: 1.35rem;
+}
+
+.users-management-heading span {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eaf4ef;
+    color: #176b50;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e4eae6;
+    border-radius: 9px;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #ffffff;
+    text-align: left;
+}
+
+.users-table thead {
+    background: #f0f5f2;
+}
+
+.users-table th {
+    padding: 15px 18px;
+    color: #344b3f;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.users-table td {
+    padding: 16px 18px;
+    border-top: 1px solid #e8ede9;
+    color: #52635a;
+    font-size: 0.93rem;
+    vertical-align: middle;
+}
+
+.users-table tbody tr:hover {
+    background: #f8fbf9;
+}
+
+.users-table td strong {
+    color: #243b31;
+}
+
+.user-role {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.user-role-admin {
+    background: #e8efff;
+    color: #254c9b;
+}
+
+.user-role-user {
+    background: #eaf4ef;
+    color: #176b50;
+}
+
+@media (max-width: 600px) {
+    .users-management-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 13px 14px;
+    }
+}
+
+/* End Registered Users Page Styles */

@@ -26,9 +26,11 @@
             </p>
         </div>
 
-        <p>
-            <a href="/new-project" class="card-link">Create Project</a>
-        </p>
+        <% if (user && user.role === "admin") { %>
+            <p>
+                <a href="/new-project" class="card-link">Create Project</a>
+            </p>
+        <% } %>
 
         <div class="project-grid">
 
@@ -97,12 +99,14 @@
                             View Project &rarr;
                         </a>
 
-                        <a
-                            href="/edit-project/<%= project.id %>"
-                            class="card-link"
-                        >
-                            Edit Project
-                        </a>
+                        <% if (user && user.role === "admin") { %>
+                            <a
+                                href="/edit-project/<%= project.id %>"
+                                class="card-link"
+                            >
+                                Edit Project
+                            </a>
+                        <% } %>
 
                     </div>
 
