@@ -1,4 +1,4 @@
-﻿import express from "express";
+import express from "express";
 import { requireRole } from "../middleware/auth.js";
 
 import {
@@ -12,12 +12,12 @@ import {
 const router = express.Router();
 
 // Restrict all management routes to administrators.
-router.use(requireRole("admin"));
+// Admin access is applied to each management endpoint.
 
-router.get("/new-organization", buildNewOrganization);
-router.post("/new-organization", organizationValidationRules, createOrganizationHandler);
+router.get("/new-organization", requireRole("admin"), buildNewOrganization);
+router.post("/new-organization", requireRole("admin"), organizationValidationRules, createOrganizationHandler);
 
-router.get("/edit-organization/:id", buildEditOrganization);
-router.post("/edit-organization/:id", organizationValidationRules, editOrganizationHandler);
+router.get("/edit-organization/:id", requireRole("admin"), buildEditOrganization);
+router.post("/edit-organization/:id", requireRole("admin"), organizationValidationRules, editOrganizationHandler);
 
 export default router;

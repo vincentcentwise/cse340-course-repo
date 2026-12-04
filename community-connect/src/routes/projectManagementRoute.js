@@ -16,26 +16,28 @@ import {
 const router = express.Router();
 
 // Restrict all management routes to administrators.
-router.use(requireRole("admin"));
+// Admin access is applied to each management endpoint.
 
 // Create project
-router.get("/new-project", buildNewProject);
+router.get("/new-project", requireRole("admin"), buildNewProject);
 router.post(
     "/new-project",
+    requireRole("admin"),
     projectValidationRules,
     createProjectHandler
 );
 
 // Edit project
-router.get("/edit-project/:id", buildEditProject);
+router.get("/edit-project/:id", requireRole("admin"), buildEditProject);
 router.post(
     "/edit-project/:id",
+    requireRole("admin"),
     projectValidationRules,
     editProjectHandler
 );
 
 
 // Assign categories to a project
-router.get("/assign-categories/:id", buildProjectCategoryAssignment);
-router.post("/assign-categories/:id", saveProjectCategoryAssignment);
+router.get("/assign-categories/:id", requireRole("admin"), buildProjectCategoryAssignment);
+router.post("/assign-categories/:id", requireRole("admin"), saveProjectCategoryAssignment);
 export default router;
