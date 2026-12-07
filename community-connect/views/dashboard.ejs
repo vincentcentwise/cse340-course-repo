@@ -27,6 +27,54 @@
         </div>
 
         <div class="dashboard-card">
+            <h2>My Volunteer Projects</h2>
+
+            <% if (volunteerProjects && volunteerProjects.length > 0) { %>
+                <div class="volunteer-project-list">
+                    <% volunteerProjects.forEach((project) => { %>
+                        <article class="dashboard-card">
+                            <h3>
+                                <a href="/projects/<%= project.id %>">
+                                    <%= project.name %>
+                                </a>
+                            </h3>
+
+                            <p>
+                                <strong>Organization:</strong>
+                                <%= project.organizationName %>
+                            </p>
+
+                            <% if (project.location) { %>
+                                <p>
+                                    <strong>Location:</strong>
+                                    <%= project.location %>
+                                </p>
+                            <% } %>
+
+                            <% if (project.projectDate) { %>
+                                <p>
+                                    <strong>Project Date:</strong>
+                                    <%= new Date(project.projectDate + "T00:00:00").toLocaleDateString("en-GB") %>
+                                </p>
+                            <% } %>
+
+                            <form action="/projects/<%= project.id %>/unvolunteer" method="POST">
+                                <input type="hidden" name="returnTo" value="/dashboard">
+                                <button type="submit" class="button button-primary">
+                                    Remove Volunteer Registration
+                                </button>
+                            </form>
+                        </article>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p>You have not registered as a volunteer for any projects yet.</p>
+                <a href="/projects" class="button button-primary">
+                    Explore Projects
+                </a>
+            <% } %>
+        </div>
+        <div class="dashboard-card">
             <h2>Explore Community Connect</h2>
             <p>Discover organizations, service projects, and community opportunities.</p>
 

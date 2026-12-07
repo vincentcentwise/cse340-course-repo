@@ -6,6 +6,8 @@ import {
   verifyPassword
 } from "../models/users.js";
 
+import { getProjectsByVolunteer } from "../models/projects.js";
+
 // Registration validation.
 export const registrationValidationRules = [
   body("firstName")
@@ -173,9 +175,18 @@ export function logoutUser(req, res, next) {
   });
 }
 
-// Display the protected dashboard.
-export function buildDashboard(req, res) {
-  res.render("dashboard", {
-    title: "Dashboard | Community Connect"
-  });
+// Display the protected dashboard and the user's volunteer projects.
+export async function buildDashboard(req, res, next) {
+  try {
+    const volunteerProjects = await getProjectsByVolunteer(
+      req.session.user.id
+    );
+
+    return res.render("dashboard", {
+      title: "Dashboard | Community Connect",
+      volunteerProjects
+    });
+  } catch (error) {
+    return next(error);
+  }
 }

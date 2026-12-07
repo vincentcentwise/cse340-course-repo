@@ -3,6 +3,18 @@
 -- COMMUNITY CONNECT DATABASE SETUP
 -- ==========================================
 
+-- 0. USERS TABLE (W05 AUTHENTICATION)
+-- Matches the existing users table created during W05.
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    email VARCHAR(320) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'user'
+        CHECK (role IN ('user', 'admin')),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 -- 1. CATEGORIES TABLE
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -46,6 +58,17 @@ CREATE TABLE IF NOT EXISTS projects (
 ALTER TABLE projects
 ADD COLUMN IF NOT EXISTS project_date DATE;
 
+-- 4. PROJECT-VOLUNTEERS JUNCTION TABLE (W06)
+-- A user can volunteer for multiple projects, and each project
+-- can have multiple volunteers.
+CREATE TABLE IF NOT EXISTS project_volunteers (
+    user_id INTEGER NOT NULL
+        REFERENCES users(id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL
+        REFERENCES projects(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id)
+);
 -- 4. PROJECT-CATEGORIES JUNCTION TABLE
 CREATE TABLE IF NOT EXISTS project_categories (
     project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,

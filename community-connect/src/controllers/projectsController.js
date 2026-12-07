@@ -5,7 +5,10 @@ import {
   getProjectById,
   getAllOrganizationsForProjects,
   createProject,
-  updateProject
+  updateProject,
+  addVolunteer,
+  removeVolunteer,
+  isUserVolunteering
 } from "../models/projects.js";
 
 import { getCategoriesByProjectId } from "../models/categories.js";
@@ -130,10 +133,20 @@ export async function buildProjectDetail(req, res, next) {
 
     const categories = await getCategoriesByProjectId(projectId);
 
+    let isVolunteering = false;
+
+    if (req.session.user?.id) {
+      isVolunteering = await isUserVolunteering(
+        req.session.user.id,
+        projectId
+      );
+    }
+
     res.render("project", {
       title: `${project.name} | Community Connect`,
       project,
-      categories
+      categories,
+      isVolunteering
     });
   } catch (error) {
     next(error);
@@ -302,6 +315,69 @@ export async function editProjectHandler(req, res, next) {
       return res.redirect(`/edit-project/${projectId}`);
     }
 
+    next(error);
+  }
+}
+// Register the logged-in user as a project volunteer.
+export async function volunteerForProject(req, res, next) {
+  try {
+    const projectId = Number(req.params.id);
+    const userId = Number(req.session.user?.id);
+
+    if (!Number.isInteger(projectId) || projectId < 1 ||
+        !Number.isInteger(userId) || userId < 1) {
+      return res.status(400).send("Invalid volunteer registration request.");
+    }
+
+    const project = await getProjectById(projectId);
+
+    if (!project) {
+      return res.status(404).render("404", {
+        title: "Project Not Found | Community Connect"
+      });
+    }
+
+    const alreadyVolunteering = await isUserVolunteering(userId, projectId);
+
+    if (alreadyVolunteering) {
+      req.flash("success", "You are already registered as a volunteer.");
+      return res.redirect(`/projects/${projectId}`);
+    }
+
+    await addVolunteer(userId, projectId);
+
+    req.flash("success", "You have successfully volunteered for this project.");
+    return res.redirect(`/projects/${projectId}`);
+  } catch (error) {
+    next(error);
+  }
+}
+
+// Remove the logged-in user's volunteer registration.
+export async function removeVolunteerFromProject(req, res, next) {
+  try {
+    const projectId = Number(req.params.id);
+    const userId = Number(req.session.user?.id);
+
+    if (!Number.isInteger(projectId) || projectId < 1 ||
+        !Number.isInteger(userId) || userId < 1) {
+      return res.status(400).send("Invalid volunteer removal request.");
+    }
+
+    const removed = await removeVolunteer(userId, projectId);
+
+    if (removed) {
+      req.flash("success", "Your volunteer registration has been removed.");
+    } else {
+      req.flash("success", "You were not registered for this project.");
+    }
+
+    if (req.body?.returnTo === "/dashboard") {
+      return res.redirect("/dashboard");
+    }
+
+    return res.redirect(`/projects/${projectId}`);
+  } catch (error) {
     next(error);
   }
 }

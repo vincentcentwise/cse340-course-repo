@@ -74,6 +74,33 @@
             </div>
         </div>
 
+        <section class="volunteer-section">
+            <h2>Volunteer for This Project</h2>
+
+            <% if (user) { %>
+                <% if (isVolunteering) { %>
+                    <p>You are registered as a volunteer for this project.</p>
+
+                    <form action="/projects/<%= project.id %>/unvolunteer" method="POST">
+                        <button type="submit" class="card-link">
+                            Remove My Volunteer Registration
+                        </button>
+                    </form>
+                <% } else { %>
+                    <p>Interested in contributing? Register as a volunteer for this project.</p>
+
+                    <form action="/projects/<%= project.id %>/volunteer" method="POST">
+                        <button type="submit" class="card-link">
+                            Volunteer for This Project
+                        </button>
+                    </form>
+                <% } %>
+            <% } else { %>
+                <p>
+                    <a href="/login">Log in</a> to volunteer for this project.
+                </p>
+            <% } %>
+        </section>
         <div class="project-actions">
             <% if (user && user.role === "admin") { %>
                 <a href="/edit-project/<%= project.id %>" class="card-link">

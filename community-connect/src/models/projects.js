@@ -209,3 +209,81 @@ export async function updateProject(projectId, data) {
   const result = await pool.query(query, values);
   return result.rows[0];
 }
+// Add a user to a project's volunteer list.
+export async function addVolunteer(userId, projectId) {
+  const query = `
+    INSERT INTO project_volunteers (user_id, project_id)
+    VALUES ($1, $2)
+    ON CONFLICT (user_id, project_id) DO NOTHING
+    RETURNING user_id, project_id, created_at;
+  `;
+
+  const result = await pool.query(query, [
+    Number(userId),
+    Number(projectId)
+  ]);
+
+  return result.rows[0] || null;
+}
+
+// Remove a user's volunteer registration from a project.
+export async function removeVolunteer(userId, projectId) {
+  const query = `
+    DELETE FROM project_volunteers
+    WHERE user_id = $1
+      AND project_id = $2
+    RETURNING user_id, project_id;
+  `;
+
+  const result = await pool.query(query, [
+    Number(userId),
+    Number(projectId)
+  ]);
+
+  return result.rows[0] || null;
+}
+
+// Retrieve all projects a user has volunteered for.
+export async function getProjectsByVolunteer(userId) {
+  const query = `
+    SELECT
+      projects.id,
+      projects.name,
+      projects.image,
+      projects.image_alt AS "imageAlt",
+      projects.description,
+      projects.location,
+      projects.activity,
+      TO_CHAR(projects.project_date, 'YYYY-MM-DD') AS "projectDate",
+      organizations.id AS "organizationId",
+      organizations.name AS "organizationName"
+    FROM project_volunteers
+    INNER JOIN projects
+      ON project_volunteers.project_id = projects.id
+    INNER JOIN organizations
+      ON projects.organization_id = organizations.id
+    WHERE project_volunteers.user_id = $1
+    ORDER BY projects.project_date ASC NULLS LAST, projects.name ASC;
+  `;
+
+  const result = await pool.query(query, [Number(userId)]);
+  return result.rows;
+}
+
+// Check whether a user has volunteered for a project.
+export async function isUserVolunteering(userId, projectId) {
+  const query = `
+    SELECT 1
+    FROM project_volunteers
+    WHERE user_id = $1
+      AND project_id = $2
+    LIMIT 1;
+  `;
+
+  const result = await pool.query(query, [
+    Number(userId),
+    Number(projectId)
+  ]);
+
+  return result.rows.length > 0;
+}
